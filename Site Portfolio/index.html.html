@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tristan Messalem – Portfolio Cybersécurité</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --c-bg:#050d15;--c-panel:#0a1628;--c-card:#0d1f35;
+    --c-accent:#00e5ff;--c-accent2:#00ff9d;--c-warn:#ff6b35;
+    --c-text:#c8d8e8;--c-muted:#5a7a9a;--c-border:#1a3a5c;
+    --font-mono:'Share Tech Mono',monospace;
+    --font-head:'Rajdhani',sans-serif;
+    --font-body:'Exo 2',sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--c-bg);color:var(--c-text);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
+
+  /* GRID BG */
+  body::before{content:'';position:fixed;inset:0;background:
+    linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);
+    background-size:40px 40px;pointer-events:none;z-index:0}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,13,21,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border)}
+  .nav-inner{max-width:1100px;margin:0 auto;padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:var(--font-mono);font-size:14px;color:var(--c-accent);letter-spacing:2px}
+  .logo span{color:var(--c-accent2)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-family:var(--font-head);font-size:14px;letter-spacing:1px;color:var(--c-muted);text-decoration:none;text-transform:uppercase;transition:color .2s;cursor:pointer}
+  .nav-links a:hover{color:var(--c-accent)}
+  .nav-links a.active{color:var(--c-accent)}
+
+  /* SECTIONS */
+  section{min-height:100vh;padding:90px 2rem 4rem;max-width:1100px;margin:0 auto;position:relative;z-index:1}
+  .section-label{font-family:var(--font-mono);font-size:11px;color:var(--c-accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:.5rem}
+  .section-title{font-family:var(--font-head);font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:#fff;line-height:1;margin-bottom:2.5rem}
+  .section-title span{color:var(--c-accent)}
+
+  /* HERO */
+  #hero{display:flex;align-items:center;justify-content:space-between;gap:3rem;min-height:100vh;padding-top:60px}
+  .hero-left{flex:1}
+  .hero-badge{display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--c-accent2);border:1px solid var(--c-accent2);padding:4px 12px;letter-spacing:2px;margin-bottom:1.5rem;animation:blink 2s step-end infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+  .hero-name{font-family:var(--font-head);font-size:clamp(2.5rem,6vw,5rem);font-weight:700;color:#fff;line-height:.9;margin-bottom:.5rem}
+  .hero-name .accent{color:var(--c-accent);display:block}
+  .hero-role{font-family:var(--font-mono);font-size:16px;color:var(--c-muted);margin-bottom:1.5rem}
+  .hero-role span{color:var(--c-accent2)}
+  .hero-desc{font-size:15px;color:var(--c-text);line-height:1.7;max-width:480px;margin-bottom:2rem}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{font-family:var(--font-head);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:10px 24px;border:1px solid var(--c-accent);color:var(--c-accent);background:transparent;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+  .btn:hover{background:var(--c-accent);color:var(--c-bg)}
+  .btn-solid{background:var(--c-accent);color:var(--c-bg);border-color:var(--c-accent)}
+  .btn-solid:hover{background:transparent;color:var(--c-accent)}
+
+  .hero-right{flex:0 0 300px;display:flex;justify-content:center}
+  .hex-frame{width:260px;height:260px;position:relative}
+  .hex-svg{width:100%;height:100%}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .about-card{background:var(--c-card);border:1px solid var(--c-border);padding:1.5rem;position:relative}
+  .about-card::before{content:attr(data-label);position:absolute;top:-10px;left:16px;background:var(--c-bg);padding:0 8px;font-family:var(--font-mono);font-size:10px;color:var(--c-accent);letter-spacing:2px}
+  .about-card h3{font-family:var(--font-head);font-size:18px;color:#fff;margin-bottom:1rem}
+  .skill-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+  .skill-item{display:flex;align-items:center;gap:.75rem;font-size:13px}
+  .skill-dot{width:6px;height:6px;background:var(--c-accent);flex-shrink:0}
+  .info-row{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.75rem;font-size:13px}
+  .info-icon{color:var(--c-accent);font-family:var(--font-mono);font-size:11px;min-width:16px;margin-top:1px}
+  .tag-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+  .tag{font-family:var(--font-mono);font-size:11px;padding:3px 10px;border:1px solid var(--c-border);color:var(--c-muted);letter-spacing:1px}
+  .tag.active{border-color:var(--c-accent);color:var(--c-accent)}
+  .lang-bar{margin-bottom:.75rem}
+  .lang-bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+  .lang-bar-track{height:3px;background:var(--c-border);width:100%}
+  .lang-bar-fill{height:3px;background:var(--c-accent)}
+
+  /* CV */
+  .cv-wrapper{display:grid;grid-template-columns:280px 1fr;gap:2rem}
+  .cv-sidebar{display:flex;flex-direction:column;gap:1.5rem}
+  .cv-block{background:var(--c-card);border:1px solid var(--c-border);padding:1.25rem}
+  .cv-block-title{font-family:var(--font-mono);font-size:11px;color:var(--c-accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;border-bottom:1px solid var(--c-border);padding-bottom:.5rem}
+  .cv-block p{font-size:13px;line-height:1.6;color:var(--c-text)}
+  .cv-block a{color:var(--c-accent);text-decoration:none;font-size:13px}
+  .cv-main{display:flex;flex-direction:column;gap:1.5rem}
+  .timeline{position:relative;padding-left:20px}
+  .timeline::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--c-border)}
+  .tl-item{position:relative;margin-bottom:1.5rem}
+  .tl-item::before{content:'';position:absolute;left:-24px;top:6px;width:8px;height:8px;border:1px solid var(--c-accent);background:var(--c-bg)}
+  .tl-date{font-family:var(--font-mono);font-size:11px;color:var(--c-accent);letter-spacing:1px;margin-bottom:.25rem}
+  .tl-title{font-family:var(--font-head);font-size:16px;font-weight:600;color:#fff;margin-bottom:.25rem}
+  .tl-org{font-size:13px;color:var(--c-accent2);margin-bottom:.5rem}
+  .tl-desc{font-size:13px;color:var(--c-text);line-height:1.6}
+  .tl-list{list-style:none;margin-top:.5rem}
+  .tl-list li{font-size:12px;color:var(--c-muted);padding:.25rem 0;padding-left:1rem;position:relative}
+  .tl-list li::before{content:'>';position:absolute;left:0;color:var(--c-accent);font-family:var(--font-mono)}
+
+  /* STAGES */
+  .stage-grid{display:flex;flex-direction:column;gap:2rem}
+  .stage-card{background:var(--c-card);border:1px solid var(--c-border);padding:1.75rem;position:relative;overflow:hidden}
+  .stage-card::after{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--c-accent)}
+  .stage-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+  .stage-title{font-family:var(--font-head);font-size:22px;font-weight:700;color:#fff}
+  .stage-badge{font-family:var(--font-mono);font-size:11px;color:var(--c-accent2);border:1px solid var(--c-accent2);padding:3px 10px;letter-spacing:1px}
+  .stage-meta{display:flex;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap}
+  .stage-meta span{font-family:var(--font-mono);font-size:12px;color:var(--c-muted)}
+  .stage-meta span strong{color:var(--c-text)}
+  .stage-section{margin-bottom:1rem}
+  .stage-section-title{font-family:var(--font-mono);font-size:11px;color:var(--c-accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem}
+  .stage-section p{font-size:13px;color:var(--c-text);line-height:1.7}
+  .comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.5rem;margin-top:.5rem}
+  .comp-item{font-family:var(--font-mono);font-size:11px;padding:5px 10px;border:1px solid var(--c-border);color:var(--c-muted);letter-spacing:.5px}
+  .comp-item.highlight{border-color:var(--c-accent);color:var(--c-accent)}
+  .pole-badge{display:inline-block;font-family:var(--font-mono);font-size:11px;background:rgba(0,229,255,0.1);color:var(--c-accent);border:1px solid rgba(0,229,255,0.3);padding:3px 10px;margin-top:.5rem}
+  .result-ok{color:var(--c-accent2);font-size:13px}
+  .result-ok::before{content:'[OK] ';}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .contact-info{display:flex;flex-direction:column;gap:1rem}
+  .contact-item{background:var(--c-card);border:1px solid var(--c-border);padding:1.25rem;display:flex;align-items:flex-start;gap:1rem}
+  .contact-icon{font-family:var(--font-mono);font-size:13px;color:var(--c-accent);min-width:40px;font-weight:700}
+  .contact-item h4{font-family:var(--font-head);font-size:14px;font-weight:600;color:#fff;margin-bottom:.25rem}
+  .contact-item p{font-size:13px;color:var(--c-muted)}
+  .contact-form{background:var(--c-card);border:1px solid var(--c-border);padding:1.75rem}
+  .form-title{font-family:var(--font-mono);font-size:11px;color:var(--c-accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem}
+  .form-field{margin-bottom:1rem}
+  .form-field label{display:block;font-family:var(--font-mono);font-size:11px;color:var(--c-muted);letter-spacing:1px;margin-bottom:.5rem}
+  .form-field input,.form-field textarea{width:100%;background:var(--c-panel);border:1px solid var(--c-border);color:var(--c-text);font-family:var(--font-body);font-size:13px;padding:10px 12px;outline:none;transition:border-color .2s}
+  .form-field input:focus,.form-field textarea:focus{border-color:var(--c-accent)}
+  .form-field textarea{resize:vertical;min-height:100px}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--c-border);padding:2rem;text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--c-muted);position:relative;z-index:1}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .fade-in{animation:fadeUp .6s ease both}
+  .fade-in-2{animation:fadeUp .6s .1s ease both}
+  .fade-in-3{animation:fadeUp .6s .2s ease both}
+  @keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}}
+  .scan{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(transparent,rgba(0,229,255,.15),transparent);animation:scanline 4s linear infinite;pointer-events:none;z-index:200}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .about-grid,.cv-wrapper,.contact-grid{grid-template-columns:1fr}
+    .cv-wrapper{grid-template-columns:1fr}
+    #hero{flex-direction:column;text-align:center;padding-top:80px}
+    .hero-desc{max-width:100%}
+    .hero-btns{justify-content:center}
+    .hero-right{display:none}
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--c-bg)}::-webkit-scrollbar-thumb{background:var(--c-border)}
+</style>
+</head>
+<body>
+
+<div class="scan"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">TM<span>_</span>SECURITY</div>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active" onclick="setActive(this)">Accueil</a></li>
+      <li><a href="#about" onclick="setActive(this)">À propos</a></li>
+      <li><a href="#cv" onclick="setActive(this)">CV</a></li>
+      <li><a href="#stages" onclick="setActive(this)">Stages</a></li>
+      <li><a href="#contact" onclick="setActive(this)">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left fade-in">
+    <div class="hero-badge">MC CYBERSÉCURITÉ · 2025-2026</div>
+    <h1 class="hero-name">TRISTAN<span class="accent">MESSALEM</span></h1>
+    <p class="hero-role">$ <span>Technicien stagiaire en informatique</span></p>
+    <p class="hero-desc">Passionné par les technologies et la cybersécurité. Compétences en réseaux, systèmes numériques, maintenance informatique et sécurité des infrastructures.</p>
+    <div class="hero-btns">
+      <a href="#stages" class="btn btn-solid">Voir mes stages</a>
+      <a href="#cv" class="btn">Mon CV</a>
+      <a href="#contact" class="btn">Contact</a>
+    </div>
+  </div>
+  <div class="hero-right fade-in-2">
+    <div class="hex-frame">
+      <svg class="hex-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="hex-clip">
+            <polygon points="130,10 240,70 240,190 130,250 20,190 20,70"/>
+          </clipPath>
+        </defs>
+        <polygon points="130,10 240,70 240,190 130,250 20,190 20,70" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity="0.6"/>
+        <polygon points="130,25 225,78 225,182 130,235 35,182 35,78" fill="none" stroke="#00e5ff" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="130" cy="130" r="60" fill="none" stroke="#00ff9d" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.4"/>
+        <circle cx="130" cy="130" r="40" fill="rgba(0,229,255,0.05)" stroke="#00e5ff" stroke-width="0.5" opacity="0.5"/>
+        <!-- Shield icon -->
+        <path d="M130,80 L160,95 L160,125 C160,145 130,160 130,160 C130,160 100,145 100,125 L100,95 Z" fill="rgba(0,229,255,0.1)" stroke="#00e5ff" stroke-width="1.5"/>
+        <path d="M120,125 L127,132 L142,115" fill="none" stroke="#00ff9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="130" y="185" text-anchor="middle" font-family="Share Tech Mono" font-size="10" fill="#00e5ff" opacity="0.7">SECURE</text>
+        <text x="130" y="200" text-anchor="middle" font-family="Share Tech Mono" font-size="9" fill="#5a7a9a">SYSTEM ONLINE</text>
+        <!-- Corner decorations -->
+        <line x1="20" y1="130" x2="35" y2="130" stroke="#00e5ff" stroke-width="0.5" opacity="0.5"/>
+        <line x1="225" y1="130" x2="240" y2="130" stroke="#00e5ff" stroke-width="0.5" opacity="0.5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label fade-in">// 01 · identification</p>
+  <h2 class="section-title fade-in">À propos <span>de moi</span></h2>
+  <div class="about-grid">
+    <div class="about-card fade-in" data-label="PROFIL">
+      <h3>Tristan Messalem</h3>
+      <div class="info-row"><span class="info-icon">AGE</span><span>18 ans</span></div>
+      <div class="info-row"><span class="info-icon">LOC</span><span>253 Boulevard Romain Rolland, Marseille (13010)</span></div>
+      <div class="info-row"><span class="info-icon">TEL</span><span>07 83 76 61 06</span></div>
+      <div class="info-row"><span class="info-icon">WEB</span><span>Télétravail ou présentiel · Marseille</span></div>
+      <div class="info-row"><span class="info-icon">LNK</span><a href="https://linkedin.com" style="color:var(--c-accent);font-size:13px;">@Tristan Messalem</a></div>
+      <div style="margin-top:1rem;font-size:13px;color:var(--c-text);line-height:1.7">
+        Passionné par les technologies et la sécurité, j'ai développé mes compétences en Bac Pro Systèmes Numériques et je suis actuellement ma formation en Cybersécurité.
+      </div>
+    </div>
+    <div class="about-card fade-in-2" data-label="COMPÉTENCES">
+      <h3>Stack technique</h3>
+      <ul class="skill-list">
+        <li class="skill-item"><span class="skill-dot"></span><span>Cybersécurité</span></li>
+        <li class="skill-item"><span class="skill-dot"></span><span>Installation et maintenance informatique</span></li>
+        <li class="skill-item"><span class="skill-dot"></span><span>Réseaux et télécommunication</span></li>
+        <li class="skill-item"><span class="skill-dot"></span><span>Électronique et systèmes embarqués</span></li>
+        <li class="skill-item"><span class="skill-dot"></span><span>Systèmes d'exploitation</span></li>
+        <li class="skill-item"><span class="skill-dot"></span><span>Pack Office</span></li>
+        <li class="skill-item"><span class="skill-dot"></span><span>Programmation : C, C++, LUA/LUAU</span></li>
+      </ul>
+    </div>
+    <div class="about-card fade-in" data-label="LANGUES & ATOUTS">
+      <h3>Langues</h3>
+      <div class="lang-bar">
+        <div class="lang-bar-label"><span>Français</span><span style="color:var(--c-accent)">Natif</span></div>
+        <div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-bar">
+        <div class="lang-bar-label"><span>Anglais B2</span><span style="color:var(--c-accent)">Avancé</span></div>
+        <div class="lang-bar-track"><div class="lang-bar-fill" style="width:72%"></div></div>
+      </div>
+      <h3 style="margin-top:1rem;margin-bottom:.75rem">Atouts</h3>
+      <div class="tag-list">
+        <span class="tag active">Patient</span>
+        <span class="tag active">Curieux</span>
+        <span class="tag active">Autonome</span>
+      </div>
+    </div>
+    <div class="about-card fade-in-2" data-label="CENTRES D'INTÉRÊT">
+      <h3>Passions</h3>
+      <ul class="skill-list">
+        <li class="skill-item"><span class="skill-dot"></span><span>Informatique & nouvelles technologies</span></li>
+        <li class="skill-item"><span class="skill-dot"></span><span>Basketball</span></li>
+        <li class="skill-item"><span class="skill-dot"></span><span>Dessin et peinture</span></li>
+      </ul>
+      <div style="margin-top:1.5rem">
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--c-muted);margin-bottom:.5rem">FORMATION EN COURS</div>
+        <div class="pole-badge">MC Cybersécurité · LPP ELM · 2025–2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+  <p class="section-label fade-in">// 02 · curriculum vitae</p>
+  <h2 class="section-title fade-in">Mon <span>CV</span></h2>
+  <div class="cv-wrapper">
+    <div class="cv-sidebar">
+      <div class="cv-block">
+        <div class="cv-block-title">Contact</div>
+        <p style="margin-bottom:.5rem"><a href="mailto:messalem09@gmail.com">messalem09@gmail.com</a></p>
+        <p style="margin-bottom:.5rem;color:var(--c-text)">07 83 76 61 06</p>
+        <p style="color:var(--c-muted)">253 Bd Romain Rolland<br>Marseille 13010</p>
+      </div>
+      <div class="cv-block">
+        <div class="cv-block-title">Compétences clés</div>
+        <div class="tag-list" style="flex-direction:column">
+          <span class="tag active">Cybersécurité</span>
+          <span class="tag active">Installation & maintenance</span>
+          <span class="tag active">Réseaux & télécoms</span>
+          <span class="tag active">Électronique embarquée</span>
+          <span class="tag active">Pack Office</span>
+          <span class="tag active">C / C++ / LUA</span>
+        </div>
+      </div>
+      <div class="cv-block">
+        <div class="cv-block-title">Langues</div>
+        <p style="margin-bottom:.5rem;font-size:13px;color:var(--c-text)"><strong>Anglais B2</strong></p>
+        <p style="font-size:12px;color:var(--c-muted)">Comprend des textes complexes, s'exprime avec spontanéité</p>
+      </div>
+      <div class="cv-block">
+        <div class="cv-block-title">Soft Skills</div>
+        <div class="tag-list">
+          <span class="tag active">Patient</span>
+          <span class="tag active">Curieux</span>
+          <span class="tag active">Autonome</span>
+        </div>
+      </div>
+    </div>
+    <div class="cv-main">
+      <div class="cv-block">
+        <div class="cv-block-title">Formations & Diplômes</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">SEPT. 2025 → JUIN 2026</div>
+            <div class="tl-title">Mention Complémentaire Cybersécurité</div>
+            <div class="tl-org">LPP ELM 13006, Marseille</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">SEPT. 2024 → MAI 2025</div>
+            <div class="tl-title">Bac Pro Systèmes Numériques</div>
+            <div class="tl-org">LPP ELM 13006, Marseille</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">SEPT. 2024 → OCT. 2024</div>
+            <div class="tl-title">Certification PIX</div>
+            <div class="tl-org">LPP ELM 13006, Marseille</div>
+          </div>
+        </div>
+      </div>
+      <div class="cv-block">
+        <div class="cv-block-title">Expériences Professionnelles</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">SEPT. 2024 → OCT. 2024</div>
+            <div class="tl-title">Technicien stagiaire en informatique</div>
+            <div class="tl-org">ELM Marseille</div>
+            <ul class="tl-list">
+              <li>Support technique utilisateurs</li>
+              <li>Diagnostic et réparation matériel/logiciel</li>
+              <li>Installation et configuration postes de travail</li>
+              <li>Maintenance préventive et curative du parc informatique</li>
+              <li>Gestion des tickets d'intervention</li>
+              <li>Contribution à la sécurité réseau</li>
+              <li>Conseil aux utilisateurs sur les outils numériques</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">AVR. 2023 → MAI 2023</div>
+            <div class="tl-title">Technicien stagiaire en informatique</div>
+            <div class="tl-org">ELM Marseille</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">FÉV. 2023 → MARS 2023</div>
+            <div class="tl-title">Technicien stagiaire en électronique</div>
+            <div class="tl-org">RTM Marseille</div>
+            <ul class="tl-list">
+              <li>Maintenance des installations électroniques RTM</li>
+              <li>Diagnostic pannes : billettique, vidéosurveillance, signalisation</li>
+              <li>Tests et mesures de conformité des circuits</li>
+              <li>Assistance aux techniciens en dépannage</li>
+              <li>Rédaction de rapports d'intervention</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGES -->
+<section id="stages">
+  <p class="section-label fade-in">// 03 · pfmp & expériences</p>
+  <h2 class="section-title fade-in">Stages & <span>Expériences</span></h2>
+  <div class="stage-grid">
+
+    <!-- STAGE PFMP Lycée Sully -->
+    <div class="stage-card fade-in">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title">PFMP · Lycée SULLY</div>
+          <div class="pole-badge">MC Cybersécurité</div>
+        </div>
+        <div class="stage-badge">EN COURS 2026</div>
+      </div>
+      <div class="stage-meta">
+        <span><strong>Période :</strong> 02/03/2026 → 24/04/2026</span>
+        <span><strong>Tuteur :</strong> M. Jamin Vincent</span>
+        <span><strong>Lieu :</strong> Lycée SULLY</span>
+      </div>
+
+      <div class="stage-section">
+        <div class="stage-section-title">Mission principale</div>
+        <p>Inventaire du parc informatique · Réalisation d'un questionnaire Élèves/Professeurs sur l'utilisation de l'IA</p>
+      </div>
+
+      <div class="stage-section">
+        <div class="stage-section-title">Contexte professionnel</div>
+        <p>Activité en lien avec l'intérêt de l'établissement pour l'acquisition du label excellence numérique.</p>
+      </div>
+
+      <div class="stage-section">
+        <div class="stage-section-title">Description détaillée</div>
+        <p>Durant ce stage, j'ai réalisé l'inventaire de tous les appareils informatiques de l'établissement (ordinateurs, Viadeo projecteurs) dans toutes les salles. Après vérification, j'ai créé plusieurs tableaux sur Google Sheets — un tableau par classe et par type d'appareil.</p>
+        <p style="margin-top:.75rem">J'ai ensuite réalisé des questionnaires différenciés (élèves et professeurs) sur l'utilisation de l'IA. Mon tuteur m'a demandé de rechercher des exercices IA sur <strong style="color:var(--c-accent)">jepeuxapprendre.fr</strong> pour habituer les utilisateurs à l'IA.</p>
+        <p style="margin-top:.75rem">J'ai également mis en place un tutoriel pour les professeurs sur l'utilisation de <strong style="color:var(--c-accent)">Veyon</strong> — un logiciel de surveillance et contrôle de PC à distance — pour surveiller les élèves pendant les contrôles et examens afin d'éviter l'utilisation frauduleuse de l'IA.</p>
+      </div>
+
+      <div class="stage-section">
+        <div class="stage-section-title">Pôle d'activité</div>
+        <div class="pole-badge">MISE EN ŒUVRE DE RÉSEAUX INFORMATIQUES</div>
+        <div style="margin-top:.75rem">
+          <div class="comp-grid">
+            <div class="comp-item highlight">A1 · Installation & qualification</div>
+            <div class="comp-item highlight">A2 · Exploitation & MCO</div>
+            <div class="comp-item highlight">A3 · Gestion de projet</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-section">
+        <div class="stage-section-title">Compétences mobilisées</div>
+        <div class="comp-grid">
+          <div class="comp-item highlight">C01 · Communication professionnelle</div>
+          <div class="comp-item highlight">C02 · Organiser une intervention</div>
+          <div class="comp-item highlight">C03 · Analyser une installation réseau</div>
+          <div class="comp-item highlight">C09 · Gérer un projet</div>
+        </div>
+      </div>
+
+      <div class="stage-section">
+        <div class="stage-section-title">Outils utilisés</div>
+        <div class="tag-list">
+          <span class="tag active">Veyon</span>
+          <span class="tag active">Google Sheets</span>
+          <span class="tag active">jepeuxapprendre.fr</span>
+        </div>
+      </div>
+
+      <div class="stage-section">
+        <div class="stage-section-title">Difficultés & Solutions</div>
+        <p style="margin-bottom:.5rem"><span style="color:var(--c-warn)">Difficulté :</span> Certaines salles n'étaient pas toujours libres, nécessitant d'attendre pour accéder aux postes informatiques.</p>
+        <p><span style="color:var(--c-accent2)">Solution :</span> J'ai demandé les emplois du temps pour me caler sur les classes disponibles selon les jours.</p>
+      </div>
+
+      <div class="stage-section">
+        <div class="stage-section-title">Résultats & Compétences acquises</div>
+        <p class="result-ok">Meilleure approche dans la gestion de travaux importants confiés.</p>
+        <p class="result-ok" style="margin-top:.5rem">Amélioration de la communication professionnelle et de l'assiduité au travail.</p>
+      </div>
+    </div>
+
+    <!-- STAGE ELM 2024 -->
+    <div class="stage-card fade-in-2">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title">Technicien stagiaire · ELM</div>
+          <div class="pole-badge">Bac Pro Systèmes Numériques</div>
+        </div>
+        <div class="stage-badge">SEPT–OCT 2024</div>
+      </div>
+      <div class="stage-meta">
+        <span><strong>Période :</strong> Septembre → Octobre 2024</span>
+        <span><strong>Lieu :</strong> ELM Marseille</span>
+      </div>
+      <div class="stage-section">
+        <div class="stage-section-title">Missions réalisées</div>
+        <p>Support technique utilisateurs · Diagnostic et réparation de pannes matérielles et logicielles · Installation et configuration de postes de travail, logiciels et imprimantes · Maintenance préventive et curative du parc informatique · Gestion des tickets d'intervention · Contribution à la sécurité réseau (mises à jour, antivirus) · Conseil aux utilisateurs.</p>
+      </div>
+    </div>
+
+    <!-- STAGE RTM 2023 -->
+    <div class="stage-card fade-in-3">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title">Technicien stagiaire · RTM</div>
+          <div class="pole-badge">Électronique & Systèmes embarqués</div>
+        </div>
+        <div class="stage-badge">FÉV–MARS 2023</div>
+      </div>
+      <div class="stage-meta">
+        <span><strong>Période :</strong> Février → Mars 2023</span>
+        <span><strong>Lieu :</strong> RTM Marseille</span>
+      </div>
+      <div class="stage-section">
+        <div class="stage-section-title">Missions réalisées</div>
+        <p>Maintenance préventive et curative des installations électroniques RTM (billettique, vidéosurveillance, panneaux voyageurs, signalisation ferroviaire) · Diagnostic de pannes sur équipements embarqués bus/métros/tramways · Tests et mesures de conformité des circuits · Assistance aux techniciens · Mise à jour des systèmes électroniques · Rédaction de rapports d'intervention · Respect des procédures de sécurité.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label fade-in">// 04 · informations & contact</p>
+  <h2 class="section-title fade-in">Me <span>contacter</span></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item fade-in">
+        <div class="contact-icon">[@]</div>
+        <div>
+          <h4>Email</h4>
+          <p>messalem09@gmail.com</p>
+        </div>
+      </div>
+      <div class="contact-item fade-in-2">
+        <div class="contact-icon">[#]</div>
+        <div>
+          <h4>Téléphone</h4>
+          <p>07 83 76 61 06</p>
+        </div>
+      </div>
+      <div class="contact-item fade-in-3">
+        <div class="contact-icon">[>]</div>
+        <div>
+          <h4>Adresse</h4>
+          <p>253 Boulevard Romain Rolland<br>Marseille, 13010</p>
+        </div>
+      </div>
+      <div class="contact-item fade-in">
+        <div class="contact-icon">[~]</div>
+        <div>
+          <h4>Disponibilité</h4>
+          <p>Télétravail ou présentiel · Marseille</p>
+        </div>
+      </div>
+      <div class="contact-item fade-in-2">
+        <div class="contact-icon">[ln]</div>
+        <div>
+          <h4>LinkedIn</h4>
+          <p>@Tristan Messalem</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fade-in-2">
+      <div class="form-title">// Envoyer un message</div>
+      <div class="form-field">
+        <label>NOM_PRÉNOM</label>
+        <input type="text" placeholder="Jean Dupont">
+      </div>
+      <div class="form-field">
+        <label>EMAIL</label>
+        <input type="email" placeholder="contact@exemple.fr">
+      </div>
+      <div class="form-field">
+        <label>OBJET</label>
+        <input type="text" placeholder="Stage / Collaboration / Autre">
+      </div>
+      <div class="form-field">
+        <label>MESSAGE</label>
+        <textarea placeholder="Votre message..."></textarea>
+      </div>
+      <button class="btn btn-solid" style="width:100%;margin-top:.5rem">ENVOYER</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Tristan Messalem · MC Cybersécurité · Marseille</p>
+  <p style="margin-top:.5rem;font-size:10px;opacity:.5">PORTFOLIO v1.0 · ALL SYSTEMS OPERATIONAL</p>
+</footer>
+
+<script>
+function setActive(el){
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const t=document.querySelector(this.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+window.addEventListener('scroll',()=>{
+  const sections=['hero','about','cv','stages','contact'];
+  const pos=window.scrollY+80;
+  sections.forEach(id=>{
+    const sec=document.getElementById(id);
+    if(sec&&pos>=sec.offsetTop&&pos<sec.offsetTop+sec.offsetHeight){
+      document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+      const lnk=document.querySelector(`.nav-links a[href="#${id}"]`);
+      if(lnk)lnk.classList.add('active');
+    }
+  });
+});
+</script>
+</body>
+</html>
